@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>ضمير | Dameer Aura - النزاهة المؤسسية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gray-deep: #1a1e2b;
+      --gray-dark: #0f121c;
+      --navy-charcoal: #0a0e17;
+      --card-glass: rgba(18, 22, 35, 0.75);
+      --gold-subtle: #d9b48b;
+      --gold-light: #ecd6b0;
+      --text-soft: #eeeeee;
+      --text-muted: #b9b9c5;
+      --radius-xl: 28px;
+      --radius-md: 20px;
+      --nav-height: 74px;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #13182a, #05080f);
+      font-family: 'Tajawal', sans-serif;
+      color: var(--text-soft);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* خلفية مريحة */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: radial-gradient(rgba(217, 180, 139, 0.12) 1px, transparent 1px);
+      background-size: 45px 45px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* شريط التنقل */
+    .navbar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: var(--nav-height);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      background: rgba(10, 14, 23, 0.92);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(217, 180, 139, 0.25);
+      transition: 0.2s;
+    }
+
+    .navbar.scrolled {
+      background: #060912e6;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 900;
+      background: linear-gradient(125deg, #ffffff, var(--gold-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo span {
+      color: var(--gold-subtle);
+      -webkit-text-fill-color: var(--gold-subtle);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 1.7rem;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      color: #e2dbd0;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--gold-light);
+    }
+
+    .insta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(105deg, var(--gold-subtle), #e9c793);
+      color: #0c0f19;
+      font-weight: 800;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .insta-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(217, 180, 139, 0.12);
+      border: 1px solid rgba(217, 180, 139, 0.45);
+      border-radius: 16px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.7rem;
+      color: var(--gold-light);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: calc(var(--nav-height) + 0.6rem);
+      right: 1rem;
+      left: 1rem;
+      background: #0d1221f2;
+      backdrop-filter: blur(30px);
+      border-radius: 28px;
+      border: 1px solid rgba(217, 180, 139, 0.3);
+      padding: 1rem;
+      z-index: 999;
+      flex-direction: column;
+      gap: 0.4rem;
+      transform: translateY(-18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s;
+    }
+
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer a {
+      padding: 0.8rem;
+      border-bottom: 1px solid rgba(217, 180, 139, 0.2);
+      font-weight: 800;
+      color: #f0e7db;
+    }
+
+    /* main sections */
+    section {
+      padding: 4rem 1.2rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      padding-top: calc(var(--nav-height) + 2rem);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217, 180, 139, 0.12);
+      border-radius: 40px;
+      padding: 0.25rem 1.2rem;
+      font-size: 0.7rem;
+      color: var(--gold-light);
+      border: 1px solid rgba(217, 180, 139, 0.4);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 9vw, 5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #faf6ef, var(--gold-light), #e9c48b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #cfcdc1;
+      margin-top: 0.5rem;
+    }
+
+    .hero-desc {
+      max-width: 680px;
+      margin: 1.2rem auto 0;
+      color: var(--text-muted);
+    }
+
+    .stats-grid, .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card, .service-card, .quote-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(217, 180, 139, 0.2);
+      border-radius: var(--radius-xl);
+      padding: 1.3rem;
+      transition: 0.25s;
+    }
+
+    .stat-card:hover, .service-card:hover {
+      border-color: rgba(217, 180, 139, 0.6);
+      transform: translateY(-5px);
+    }
+
+    .stat-number {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .section-tag {
+      color: var(--gold-subtle);
+      font-size: 0.7rem;
+      letter-spacing: 0.1rem;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 5vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 0.9fr 1.2fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .sticky-note {
+      position: sticky;
+      top: calc(var(--nav-height) + 1rem);
+    }
+
+    .icon-xl {
+      font-size: 2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .tabs-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.8rem 0 1.2rem;
+    }
+
+    .tab {
+      background: transparent;
+      border: 1px solid rgba(217, 180, 139, 0.4);
+      padding: 0.45rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 800;
+      color: #e9dfd3;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab.active, .tab:hover {
+      background: var(--gold-subtle);
+      color: #0c0f19;
+      border-color: transparent;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .footer {
+      background: #060912e6;
+      border-top: 1px solid rgba(217, 180, 139, 0.2);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .nav-menu, .navbar > .insta-btn {
+        display: none;
+      }
+      .mobile-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mobile-drawer {
+        display: flex;
+      }
+      .two-columns {
+        grid-template-columns: 1fr;
+      }
+      .sticky-note {
+        position: static;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      section {
+        padding: 2.5rem 0.9rem;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .tabs-group {
+        flex-direction: column;
+      }
+      .tab {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="ambient-bg"></div>
+
+<nav class="navbar" id="navbar">
+  <a href="#" class="logo">ضمير <span>Aura</span></a>
+  <ul class="nav-menu">
+    <li><a href="#core">الحوكمة</a></li>
+    <li><a href="#lead">القيادة</a></li>
+    <li><a href="#responsibility">المسؤولية</a></li>
+    <li><a href="https://www.instagram.com/dameer.aura?igsh=dnZ0dzJpOXkzMjVu&utm_source=qr" target="_blank">من نخدم</a></li>
+  </ul>
+  <a href="https://www.instagram.com/dameer.aura?igsh=dnZ0dzJpOXkzMjVu&utm_source=qr" target="_blank" class="insta-btn">✨ حملة الضمير ✨</a>
+  <button class="mobile-toggle" id="menuToggle">☰</button>
+</nav>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#core">الحوكمة</a>
+  <a href="#lead">القيادة</a>
+  <a href="#responsibility">المسؤولية</a>
+  <a href="https://www.instagram.com/dameer.aura?igsh=dnZ0dzJpOXkzMjVu&utm_source=qr" target="_blank">من نخدم</a>
+  <a href="https://www.instagram.com/dameer.aura?igsh=dnZ0dzJpOXkzMjVu&utm_source=qr" target="_blank" style="background:#d9b48b20; text-align:center; border-radius:40px;">✨ اكتشف حملتنا ✨</a>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">مبادرة الضمير المؤسسي</div>
+      <h1>جوهر المسؤولية<br> <span style="color: #ecd6b0;">بلا شعارات</span></h1>
+      <p class="hero-sub">Conscious Governance • Real Integrity</p>
+      <p class="hero-desc">نحو ثقافة نزاهة معاشة، حيث القياس الحقيقي هو الأثر الإنساني قبل كل شيء.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card reveal"><div class="stat-number">+٤٠</div><div>شريك قيادي</div></div>
+        <div class="stat-card reveal"><div class="stat-number">٩٢٪</div><div>شفافية معززة</div></div>
+        <div class="stat-card reveal"><div class="stat-number">+٢٥٠</div><div>قائد ملهم</div></div>
+        <div class="stat-card reveal"><div class="stat-number">٨</div><div>قطاعات استراتيجية</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="core">
+    <div class="container">
+      <div class="reveal"><p class="section-tag">أساس الجودة المؤسسية</p><h2 class="section-title">حوكمة <span style="color: #ecd6b0;">متجددة</span></h2><p class="section-desc">إطار أخلاقي شفاف، لا مجرد وثائق.</p></div>
+      <div class="cards-grid">
+        <div class="service-card reveal"><div class="icon-xl">⚖️</div><h3>البوصلة الأخلاقية</h3><p>تحليل الفجوات القيمية وإعادة بناء الثقة.</p></div>
+        <div class="service-card reveal"><div class="icon-xl">🏛️</div><h3>سياسات نزاهة</h3><p>تطبيق الحوكمة كسلوك يومي داخل المؤسسات.</p></div>
+        <div class="service-card reveal"><div class="icon-xl">📊</div><h3>مراجعة مستقلة</h3><p>مراجعة عميقة للأنظمة لضمان العدالة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lead">
+    <div class="container two-columns">
+      <div class="sticky-note reveal"><p class="section-tag">القيادة الأصيلة</p><h2 class="section-title">ضمير <span style="color: #ecd6b0;">القادة</span></h2><p class="section-desc">اتخاذ قرارات صعبة دون تآكل القيم.</p></div>
+      <div class="cards-grid" style="grid-template-columns:1fr; gap:1rem">
+        <div class="service-card reveal"><div class="icon-xl">🎯</div><h4>محاكاة الضغط الأخلاقي</h4><p>سيناريوهات حقيقية لاختبار النزاهة المؤسسية.</p></div>
+        <div class="service-card reveal"><div class="icon-xl">🧭</div><h4>صنع القرار بالقيم</h4><p>مناهج تتجاوز الربح إلى الأثر طويل المدى.</p></div>
+        <div class="service-card reveal"><div class="icon-xl">🤝</div><h4>سفراء النزاهة</h4><p>برامج داخلية لتعزيز الثقافة الأخلاقية.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="responsibility">
+    <div class="container">
+      <div class="reveal"><p class="section-tag">ما بعد المسؤولية التقليدية</p><h2 class="section-title">مجتمع <span style="color: #ecd6b0;">يستحق الأثر</span></h2><p class="section-desc">استدامة القيم والأثر الحقيقي.</p></div>
+      <div class="cards-grid">
+        <div class="service-card reveal"><div class="icon-xl">🤲</div><h3>شراكات مجتمعية</h3><p>تمكين المبادرات التي تعكس جوهر النزاهة.</p></div>
+        <div class="service-card reveal"><div class="icon-xl">🌱</div><h3>استدامة القيم</h3><p>أنظمة حوكمة تستمر عبر القيادات المتغيرة.</p></div>
+        <div class="service-card reveal"><div class="icon-xl">📈</div><h3>قياس الأثر الأخلاقي</h3><p>مؤشرات ثقة ونزاهة قابلة للتقييم.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="reveal"><p class="section-tag">لمن نصنع الفرق</p><h2 class="section-title">الفئات <span style="color: #ecd6b0;">التي نخدمها</span></h2><p class="section-desc">شركاؤنا في بناء ثقافة الضمير المؤسسي.</p></div>
+      <div class="tabs-group reveal">
+        <button class="tab active" data-tab="gov">القطاع الحكومي</button>
+        <button class="tab" data-tab="private">الشركات الكبرى</button>
+        <button class="tab" data-tab="startup">المنشآت الناشئة</button>
+      </div>
+      <div class="panel active-panel" id="gov">
+        <div class="service-card"><div class="icon-xl">🏢</div><h4>وزارات وهيئات</h4><p>نظم حوكمة شفافة ومعززة للنزاهة.</p></div>
+        <div class="service-card"><div class="icon-xl">📋</div><h4>جهات تنظيمية</h4><p>رقابة أخلاقية تعزز الثقة المجتمعية.</p></div>
+        <div class="service-card"><div class="icon-xl">🎓</div><h4>تعليم حكومي</h4><p>ترسيخ مبادئ النزاهة في الأجيال القادمة.</p></div>
+      </div>
+      <div class="panel" id="private">
+        <div class="service-card"><div class="icon-xl">💼</div><h4>شركات متعددة الجنسيات</h4><p>معايير عالمية بأصالة محلية.</p></div>
+        <div class="service-card"><div class="icon-xl">🏦</div><h4>مؤسسات مالية</h4><p>امتثال أخلاقي واستدامة سمعة.</p></div>
+        <div class="service-card"><div class="icon-xl">🏗️</div><h4>تطوير عقاري</h4><p>بناء مستدام دون المساس بالقيم.</p></div>
+      </div>
+      <div class="panel" id="startup">
+        <div class="service-card"><div class="icon-xl">🚀</div><h4>شركات ناشئة</h4><p>تأسيس ثقافة أخلاقية من اليوم الأول.</p></div>
+        <div class="service-card"><div class="icon-xl">🌿</div><h4>نمو سريع</h4><p>الحفاظ على القيم الأصيلة أثناء التوسع.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="text-align: center; background: radial-gradient(ellipse at 50% 40%, rgba(217,180,139,0.08), transparent 70%);">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-tag">حملة الضمير الحي</p>
+        <h2 class="section-title">أنت <span style="color: #ecd6b0;">الفرق</span></h2>
+        <p class="section-desc" style="max-width: 600px; margin:0.5rem auto;">انضم إلى رحلة إعادة تعريف النزاهة المؤسسية. معاً نصنع أثراً لا يمحى.</p>
+        <!-- لا يوجد زر هنا، تم تخصيص زر واحد فقط في الشريط العلوي والمحمول -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-flex container">
+    <span class="logo" style="font-size:1.2rem;">ضمير <span>Aura</span></span>
+    <span>© ٢٠٢٦ — النزاهة كثقافة حية</span>
+    <a href="https://www.instagram.com/dameer.aura?igsh=dnZ0dzJpOXkzMjVu&utm_source=qr" target="_blank" style="color: var(--gold-light);">@dameer.aura</a>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    const navbar = document.getElementById('navbar');
+    const toggleBtn = document.getElementById('menuToggle');
+    const drawer = document.getElementById('mobileDrawer');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 55);
+    });
+
+    if(toggleBtn) {
+      toggleBtn.addEventListener('click', (e) => {
+        drawer.classList.toggle('open');
+        toggleBtn.textContent = drawer.classList.contains('open') ? '✕' : '☰';
+      });
+    }
+
+    document.querySelectorAll('.mobile-drawer a').forEach(link => {
+      link.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        if(toggleBtn) toggleBtn.textContent = '☰';
+      });
+    });
+
+    // tabs
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabs.forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        panels.forEach(p => p.classList.remove('active-panel'));
+        const activePanel = document.getElementById(target);
+        if(activePanel) activePanel.classList.add('active-panel');
+      });
+    });
+
+    // reveal scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -20px 0px" });
+    reveals.forEach(r => obs.observe(r));
+
+    // smooth hash scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const hash = this.getAttribute('href');
+        if(!hash || hash === "#") return;
+        const target = document.querySelector(hash);
+        if(target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
